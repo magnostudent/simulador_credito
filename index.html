@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulação de Crédito</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: #f4f6f8;
+      margin: 0;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 420px;
+      margin: auto;
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+
+    h1 {
+      font-size: 20px;
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: #555;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-top: 14px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+    }
+
+    .info {
+      font-size: 12px;
+      color: #666;
+      margin-top: 6px;
+    }
+
+    .result {
+      margin-top: 22px;
+      padding: 14px;
+      background: #f0f7ff;
+      border-radius: 10px;
+      display: none;
+    }
+
+    .result p {
+      margin: 6px 0;
+      font-size: 14px;
+    }
+
+    .highlight {
+      font-weight: bold;
+      color: #0b5ed7;
+    }
+
+    .footer-info {
+      margin-top: 16px;
+      font-size: 12px;
+      color: #555;
+      background: #fafafa;
+      padding: 10px;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>Simulação de Crédito</h1>
+    <div class="subtitle">
+      Simule o crédito, parcelas e pagamento mínimo
+    </div>
+
+    <label>Limite de crédito (R$)</label>
+    <input type="number" id="credito" placeholder="Ex: 500" />
+
+    <label>Juros do pagamento mínimo (%)</label>
+    <input type="number" id="juros" placeholder="Ex: 30" min="1" max="50" />
+
+    <div class="info">
+      Percentual aplicado como pagamento mínimo da fatura.
+    </div>
+
+    <label>Parcelas</label>
+    <select id="parcelas">
+      <option value="">Parcelas → Ex: 1x, 2x</option>
+      <option value="1">1x</option>
+      <option value="2">2x</option>
+    </select>
+
+    <div class="result" id="resultado">
+      <p>Crédito disponibilizado: <span class="highlight" id="resCredito"></span></p>
+      <p>Total da fatura: <span class="highlight" id="resTotal"></span></p>
+      <p>Valor da parcela: <span class="highlight" id="resParcela"></span></p>
+      <p>Pagamento mínimo (juros): <span class="highlight" id="resMinimo"></span></p>
+
+      <div class="info" style="margin-top:10px;">
+        O pagamento mínimo dos juros mantém a dívida em aberto, sem alterar as parcelas, permitindo transferir o saldo devedor para o próximo período.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const creditoInput = document.getElementById("credito");
+    const jurosInput = document.getElementById("juros");
+    const parcelasSelect = document.getElementById("parcelas");
+
+    const resultado = document.getElementById("resultado");
+    const resCredito = document.getElementById("resCredito");
+    const resTotal = document.getElementById("resTotal");
+    const resParcela = document.getElementById("resParcela");
+    const resMinimo = document.getElementById("resMinimo");
+
+    function calcular() {
+      const credito = parseFloat(creditoInput.value);
+      const juros = parseFloat(jurosInput.value);
+      const parcelas = parseInt(parcelasSelect.value);
+
+      if (!credito || !juros || !parcelas) {
+        resultado.style.display = "none";
+        return;
+      }
+
+      const total = credito + (credito * juros / 100);
+      const parcela = total / parcelas;
+      const minimo = credito * juros / 100;
+
+      resCredito.innerText = `R$ ${credito.toFixed(2)}`;
+      resTotal.innerText = `R$ ${total.toFixed(2)}`;
+      resParcela.innerText = `R$ ${parcela.toFixed(2)} (${parcelas}x)`;
+      resMinimo.innerText = `R$ ${minimo.toFixed(2)}`;
+
+      resultado.style.display = "block";
+    }
+
+    creditoInput.addEventListener("input", calcular);
+    jurosInput.addEventListener("input", calcular);
+    parcelasSelect.addEventListener("change", calcular);
+  </script>
+
+</body>
+</html>
